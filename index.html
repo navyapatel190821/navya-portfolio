@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navya Meeripelly - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #F5F5F5;
+            background: radial-gradient(circle at top left, #1B1F3B 0%, #050816 45%, #0B1020 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 30, 0.85);
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #F5F5F5;
+            font-weight: 600;
+            transition: color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #FFD93D;
+            transform: translateY(-2px);
+        }
+
+        /* HERO: 3D Quote */
+        .hero {
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), rgba(5, 8, 22, 0.98));
+            backdrop-filter: blur(22px);
+            padding: 4rem 2rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            animation: floatIn 1.1s ease-out forwards;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 260px;
+            height: 260px;
+            background: #FF8A3C;
+            top: -60px;
+            left: -40px;
+        }
+
+        .hero::after {
+            width: 320px;
+            height: 320px;
+            background: #4D96FF;
+            bottom: -80px;
+            right: -40px;
+        }
+
+        .hero-quote-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-3d {
+            font-size: 1.9rem;
+            line-height: 1.4;
+            font-weight: 700;
+            color: #F5F5F5;
+            text-shadow:
+                0 0 8px rgba(0, 0, 0, 0.6),
+                0 10px 25px rgba(0, 0, 0, 0.85),
+                0 0 25px rgba(77, 150, 255, 0.7);
+            transform: perspective(900px) rotateX(8deg) rotateY(-8deg);
+            animation: quoteFloat 6s ease-in-out infinite alternate;
+        }
+
+        .quote-line {
+            display: block;
+        }
+
+        .quote-line.highlight {
+            color: #FFD93D;
+            text-shadow:
+                0 0 12px rgba(255, 217, 61, 0.9),
+                0 0 35px rgba(255, 138, 60, 0.9);
+        }
+
+        .hero-subtext {
+            margin-top: 1.8rem;
+            font-size: 1.05rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #C9CEDA;
+        }
+
+        .hero-buttons {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons button {
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #050816;
+            background: linear-gradient(135deg, #FFD93D, #FF8A3C);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .hero-buttons button:nth-child(2) {
+            background: transparent;
+            color: #F5F5F5;
+            border: 1px solid rgba(245, 245, 245, 0.6);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-buttons button:hover {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        @keyframes quoteFloat {
+            0% {
+                transform: perspective(900px) rotateX(8deg) rotateY(-8deg) translateY(0);
+            }
+            50% {
+                transform: perspective(900px) rotateX(5deg) rotateY(-4deg) translateY(-6px);
+            }
+            100% {
+                transform: perspective(900px) rotateX(8deg) rotateY(-8deg) translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2rem;
+            border-radius: 18px;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        section h2 {
+            color: #FF8A3C;
+            border-bottom: 3px solid #4D96FF;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        section h3 {
+            color: #FFD93D;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: rgba(15, 23, 42, 0.92);
+            color: #F5F5F5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 138, 60, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+            border-color: rgba(255, 217, 61, 0.8);
+        }
+
+        .skill-card h4 {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            color: #FFD93D;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .skill-card ul li:before {
+            content: "✓ ";
+            font-weight: bold;
+            margin-right: 0.5rem;
+            color: #4D96FF;
+        }
+
+        /* Project Cards */
+        .project {
+            background: #0F172A;
+            padding: 1.5rem;
+            border-left: 4px solid #FF8A3C;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+        }
+
+        .project:hover {
+            transform: translateX(5px) translateY(-3px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+            border-color: #FFD93D;
+        }
+
+        .project h3 {
+            color: #FFD93D;
+            margin-top: 0;
+        }
+
+        .project ul {
+            margin-left: 1.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .project li {
+            margin-bottom: 0.5rem;
+            color: #C9CEDA;
+        }
+
+        /* Certifications */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-item {
+            background: linear-gradient(135deg, #4D96FF 0%, #FF8A3C 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .cert-item:before {
+            content: "✓";
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Education */
+        .education-item {
+            padding: 1.2rem;
+            background: #0F172A;
+            border-left: 4px solid #4D96FF;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+            border-color: #FF8A3C;
+        }
+
+        .education-item h4 {
+            color: #FFD93D;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-item .details {
+            color: #C9CEDA;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hobby {
+            background: linear-gradient(135deg, #4D96FF 0%, #FF8A3C 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .hobby:hover {
+            transform: scale(1.05) translateY(-4px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .hobby h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 30, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            color: #C9CEDA;
+        }
+
+        footer a {
+            color: #4D96FF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: #FFD93D;
+        }
+
+        /* Animations */
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .quote-3d {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><a onclick="scrollToSection('hero')">Home</a></li>
+                <li><a onclick="scrollToSection('skills')">Skills</a></li>
+                <li><a onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a onclick="scrollToSection('certifications')">Certifications</a></li>
+                <li><a onclick="scrollToSection('education')">Education</a></li>
+                <li><a onclick="scrollToSection('hobbies')">About Me</a></li>
+            </ul>
+        </nav>
+
+        <!-- HERO: Powerful 3D Quote -->
+        <section class="hero" id="hero">
+            <div class="hero-quote-wrapper">
+                <div class="quote-3d">
+                    <span class="quote-line">“I don’t wait for opportunities.</span>
+                    <span class="quote-line">I build skills, create projects,</span>
+                    <span class="quote-line highlight">and let my work speak before I do.”</span>
+                </div>
+                <p class="hero-subtext">
+                    Navya Meeripelly
+                </p>
+                <div class="hero-buttons">
+                    <button onclick="scrollToSection('projects')">View My Work</button>
+                    <button onclick="scrollToSection('skills')">Explore Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Programming Languages</h4>
+                    <ul>
+                        <li>Java</li>
+                        <li>Python</li>
+                        <li>C</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h4>Testing & Automation</h4>
+                    <ul>
+                        <li>Selenium WebDriver</li>
+                        <li>Manual Testing</li>
+                        <li>Test Case Design</li>
+                        <li>Test Automation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h4>Web Technologies</h4>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>React.js</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h4>Database & Tools</h4>
+                    <ul>
+                        <li>SQL / MySQL</li>
+                        <li>Git / GitHub</li>
+                        <li>DBMS Concepts</li>
+                        <li>Microsoft Excel</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h4>Technical Knowledge</h4>
+                    <ul>
+                        <li>Operating Systems</li>
+                        <li>Computer Networks</li>
+                        <li>OOPS Concepts</li>
+                        <li>Data Structures</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h4>Soft Skills</h4>
+                    <ul>
+                        <li>Critical Thinking</li>
+                        <li>Attention to Detail</li>
+                        <li>Effective Communication</li>
+                        <li>Problem Solving</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Academic Projects</h2>
+
+            <div class="project">
+                <h3>🎯 Multi-Element MIMO Antenna Arrays: Design & Performance Analysis</h3>
+                <ul>
+                    <li>Designed high-performance MIMO antenna array using Slot Loading Design (SLD) and Defected Ground Structure (DGS) for enhanced bandwidth, gain, and isolation</li>
+                    <li>Simulated using CST Studio Suite on low-loss Rogers RO4003C substrate</li>
+                    <li>Circular MIMO configuration achieved superior isolation for dense urban 5G deployments</li>
+                    <li><strong>Technologies:</strong> CST Studio Suite, Antenna Design, RF Engineering, MATLAB</li>
+                </ul>
+            </div>
+
+            <div class="project">
+                <h3>💡 Laser-Based Optical System for Multi-Format Data Transmission</h3>
+                <ul>
+                    <li>Developed a laser-based optical communication system for efficient transmission of text and images</li>
+                    <li>Implemented binary and Base64 encoding techniques to improve reliability in signal processing</li>
+                    <li>Designed the system for indoor positioning applications, improving communication precision in controlled environments</li>
+                    <li><strong>Technologies:</strong> Optical Communication, Signal Processing, Embedded Systems, C/Python</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications">
+            <h2>Professional Certifications & Training</h2>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <div><strong>Selenium WebDriver with Java</strong> – Helping Tester, Udemy</div>
+                </div>
+                <div class="cert-item">
+                    <div><strong>The Complete Full-Stack Web Development Bootcamp</strong> – Udemy</div>
+                </div>
+                <div class="cert-item">
+                    <div><strong>Advanced MySQL Data Analysis</strong> – LinkedIn Learning</div>
+                </div>
+                <div class="cert-item">
+                    <div><strong>Advanced Java Training</strong> – Being Zero</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education</h2>
+
+            <div class="education-item">
+                <h4>Bachelor's of Engineering in Electronics & Communication Engineering</h4>
+                <div class="details">
+                    <strong>VNR Vignana Jyothi Institute of Engineering and Technology (VNRVJIET), Hyderabad</strong><br>
+                    Dec 2021 - May 2025 | CGPA: 8.0 / 10.0
+                </div>
+            </div>
+
+            <div class="education-item">
+                <h4>Senior Secondary (Class XII)</h4>
+                <div class="details">
+                    <strong>SR Junior College</strong><br>
+                    June 2019 - June 2021 | Percentage: 86%
+                </div>
+            </div>
+
+            <div class="education-item">
+                <h4>Secondary (Class X)</h4>
+                <div class="details">
+                    <strong>Kiwi Public School</strong><br>
+                    March 2019 | Percentage: 97%
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & About Me -->
+        <section id="hobbies">
+            <h2>About Me - Hobbies & Interests</h2>
+            <div class="hobbies-grid">
+                <div class="hobby">
+                    <h4>🥋 Judo Champion</h4>
+                    <p>Competed in 10 national championships across university, senior, junior and cadet levels. Received the District Collector's Best Player award. This reflects discipline, resilience, and excellence.</p>
+                </div>
+
+                <div class="hobby">
+                    <h4>🧘 Yoga & Wellness</h4>
+                    <p>Won multiple state-level medals in yoga, demonstrating strong discipline and consistency. I believe in maintaining physical and mental wellness for peak performance.</p>
+                </div>
+
+                <div class="hobby">
+                    <h4>🎵 Music Enthusiast</h4>
+                    <p>Enjoy listening to music as it helps with relaxation and focus. Music provides a creative outlet and helps maintain work-life balance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Let's Connect!</strong></p>
+            <p>
+                Email: <a href="mailto:navyapatel190821@gmail.com">navyapatel190821@gmail.com</a> | 
+                Phone: <a href="tel:+916302751921">+91-6302751921</a>
+            </p>
+            <p>
+                <a href="https://linkedin.com/in/navya-meeripelly-1b00072a6" target="_blank">LinkedIn Profile</a> | 
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </p>
+            <p style="margin-top: 1rem; color: #999; font-size: 0.9rem;">
+                © 2025 Navya Meeripelly. All rights reserved. | Portfolio hosted on GitHub Pages
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Reveal sections on scroll
+        function handleScrollReveal() {
+            const sections = document.querySelectorAll('section');
+            const triggerBottom = window.innerHeight * 0.82;
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < triggerBottom) {
+                    section.classList.add('reveal');
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            handleScrollReveal();
+        });
+
+        window.addEventListener('scroll', handleScrollReveal);
+    </script>
+</body>
+</html>
